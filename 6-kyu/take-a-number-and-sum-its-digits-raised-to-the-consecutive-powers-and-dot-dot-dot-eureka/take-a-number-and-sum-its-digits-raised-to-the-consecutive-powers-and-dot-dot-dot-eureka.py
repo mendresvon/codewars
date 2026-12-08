@@ -1,12 +1,8 @@
 def sum_dig_pow(a, b): # range(a, b + 1) will be studied by the function
     res = []
-    
-    for i in range(a, b+1):
-        digits = [int(d) for d in str(i)]
-        pow_total = 0
-        for idx, val in enumerate(digits):
-            pow_total += val**(idx+1)
-        if i == pow_total:
+    for i in range(a,b+1):
+        pow_total = sum(int(val)**idx for idx, val in enumerate(str(i), 1))
+        if pow_total == i:
             res.append(i)
-    
+            
     return res
